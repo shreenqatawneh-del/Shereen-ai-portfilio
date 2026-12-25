@@ -8,21 +8,21 @@ const mathBoard='<svg viewBox="0 0 240 140" role="img" aria-label="A board showi
 const story='<div class="passage"><b>🪺 The Robin’s Nest</b>The robin wanted to build a nest. First, she found some grass and straw. Then she took the grass and straw to a tree. Next, she put the grass and straw together to make a nest. Finally, she laid her eggs in the nest.</div>';
 const artStory='<div class="passage"><b>🎨 Jojo’s Animals</b>Think back to the story you read in class. Choose the answer that completes each challenge.</div>';
 const Q=[
-{stage:0,q:'Jojo says, “I love to ______.” Complete his sentence.',o:['Ride my bike','Paint animals'],a:1,v:'🎨'},
-{stage:0,q:'Which paint would Jojo choose as his favorite?',o:['Purple','Blue'],a:0,v:'🖌️'},
-{stage:0,q:'Choose the genre that best describes Jojo’s Animals.',o:['Realistic fiction','Fantasy'],a:0,v:'📖'},
-{stage:0,q:'Complete the setting: Jojo paints in ______.',o:['The kitchen','His room'],a:1,v:'🏠'},
-{stage:0,q:'Finish the idea: The monkey is yellow like the food it eats. Which food is it?',o:['Bananas','Apples'],a:0,v:'🐒'},
-{stage:0,q:'Which group belongs on the story’s character card?',o:['Jojo and his teacher','Jojo, Mom and Dad'],a:1,v:'📖'},
-{stage:1,q:'Complete the label: The bird uses its ______ to eat.',o:['Beak','Wing'],a:0,v:bird},
-{stage:1,q:'Choose the word that describes the pattern on this shirt.',o:['Dots','Stripes'],a:1,v:shirt},
-{stage:2,q:'Finish the first step: Before going to the tree, the robin ______.',o:['Found grass and straw','Laid her eggs'],a:0,p:true,v:'🐦'},
-{stage:2,q:'Which action completes the story’s sequence?',o:['She carried the straw to the tree.','She laid her eggs in the nest.'],a:1,p:true,v:'🪺'},
-{stage:3,q:'Look at the picture. Complete the word: ma__',o:['sh','th'],a:1,v:mathBoard},
-{stage:3,q:'Look at the picture. Complete the word: fi__',o:['sh','ch'],a:0,v:'🐟'},
-{stage:3,q:'Look at the picture. Complete the word: __ab',o:['cl','cr'],a:1,v:'🦀'},
-{stage:3,q:'Look at the picture. Complete the word: __og',o:['fr','fl'],a:0,v:'🐸'},
-{stage:3,q:'Look at the picture. Complete the word: du__',o:['ch','ck'],a:1,v:'🦆'}];
+{stage:0,q:'Which activity does Jojo enjoy?',o:['Paint animals','Play football'],a:0,v:'🎨'},
+{stage:0,q:'Choose Jojo’s favorite color.',o:['Black','Purple'],a:1,v:'🖌️'},
+{stage:0,q:'Jojo’s Animals is an example of which genre?',o:['Fantasy','Realistic Fiction'],a:1,v:'📖'},
+{stage:0,q:'Choose the setting of Jojo’s Animals.',o:['At the park','In Jojo’s room'],a:1,v:'🏠'},
+{stage:0,q:'Choose the reason Jojo uses yellow paint for the monkey.',o:['Because monkeys swim.','Because monkeys eat bananas.'],a:1,v:'🐒'},
+{stage:0,q:'Which characters belong in Jojo’s Animals?',o:['Jojo and his friends','Jojo and his mom and dad'],a:0,v:'📖'},
+{stage:1,q:'Look at the bird. Choose the name of its mouth.',o:['Tail','Beak'],a:1,v:bird},
+{stage:1,q:'Look at the shirt. Choose its pattern.',o:['Stars','Stripes'],a:1,v:shirt},
+{stage:2,q:'Which action comes first in the story?',o:['She put the grass and straw together.','She found some grass and straw.'],a:1,p:true,v:'🐦'},
+{stage:2,q:'Which action comes at the end of the story?',o:['She laid her eggs in the nest.','She took the grass and straw to a tree.'],a:0,p:true,v:'🪺'},
+{stage:3,q:'Which word names this picture?',o:['Wish','Math'],a:1,v:mathBoard},
+{stage:3,q:'Find the word that matches the picture.',o:['Fish','Bath'],a:0,v:'🐟'},
+{stage:3,q:'Choose the correct word for this picture.',o:['Clap','Crab'],a:1,v:'🦀'},
+{stage:3,q:'Which word goes with this picture?',o:['Frog','Flag'],a:0,v:'🐸'},
+{stage:3,q:'Look at the picture and choose its name.',o:['Duck','Luck'],a:0,v:'🦆'}];
 let name='',order=[],pos=0,score=0,missed=[],answered=false,retry=false,firstScore=0;const app=document.getElementById('app');const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function map(stage=-1){return '<div class="map">'+stages.map((s,i)=>'<div class="stop '+(stage===i?'active':stage>i?'done':'')+'"><span>'+(stage>i?'🔑':s[0])+'</span>'+s[1]+'</div>').join('')+'</div>'}
 function home(){app.innerHTML='<section class="card"><div class="hero">🎨 🦜 💎</div><span class="badge">4 WORLDS • 15 CHALLENGES</span><h1>Jojo’s Magical<br>Reading Adventure</h1><p>Explore four magical worlds, collect four keys and unlock the treasure!</p>'+map()+'<label for="student"><strong>What is your name, explorer?</strong></label><input id="student" maxlength="50" placeholder="Your name" autocomplete="given-name"><button class="primary" onclick="start()">Start Adventure →</button></section>';document.getElementById('student').addEventListener('keydown',e=>{if(e.key==='Enter')start()})}
